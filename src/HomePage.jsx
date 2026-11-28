@@ -1,121 +1,175 @@
-import { supabase } from './lib/supabase'
-import { useEffect, useState } from 'react'
+
+import { Link } from 'react-router-dom'
+
 function HomePage() {
-  const [products, setProducts] = useState([])
-const [loading, setLoading] = useState(true)
-const [error, setError] = useState('')
- useEffect(() => {
-  async function fetchProducts() {
-    const { data, error } = await supabase
-      .from('products')
-      .select('*')
-      .eq('is_active', true)
-      .order('created_at', { ascending: false })
-
-    if (error) {
-      setError(error.message)
-    } else {
-      setProducts(data)
-    }
-
-    setLoading(false)
-  }
-
-  fetchProducts()
-}, []) 
-return (
-    <main style={{
-      backgroundColor: '#090909',
-      color: '#f5f0e7',
-      minHeight: '100vh',
-      textAlign: 'center'
-    }}>
-      <img
-        src="/images/fwng-banner.png"
-        alt="FWNG Fashion World NG"
+  return (
+    <main
+      style={{
+        backgroundColor: '#090909',
+        color: '#F5F0E7',
+        minHeight: '100vh',
+        fontFamily: 'Arial, sans-serif',
+      }}
+    >
+      {/* HEADER */}
+      <header
         style={{
-          width: '100%',
-          display: 'block'
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          padding: '20px 6%',
+          borderBottom: '1px solid #333',
+          flexWrap: 'wrap',
+          gap: '15px',
         }}
-      />
+      >
+        <h2 style={{ color: '#C5A66A', margin: 0 }}>
+          FWNG
+        </h2>
 
-      <section style={{ padding: '60px 20px' }}>
-        <h1 style={{ color: '#C5A66A' }}>
+        <nav style={{ display: 'flex', gap: '22px' }}>
+          <Link to="/" style={navStyle}>Home</Link>
+          <Link to="/products" style={navStyle}>Shop</Link>
+          <Link to="/cart" style={navStyle}>Cart</Link>
+        </nav>
+      </header>
+
+      {/* BRAND BANNER */}
+      <section>
+        <img
+          src="/images/fwng-banner.png"
+          alt="Fashion World NG"
+          style={{
+            width: '100%',
+            display: 'block',
+            maxHeight: '420px',
+            objectFit: 'cover',
+          }}
+        />
+      </section>
+
+      {/* HERO SECTION */}
+      <section
+        style={{
+          minHeight: '480px',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          alignItems: 'center',
+          textAlign: 'center',
+          padding: '70px 20px',
+          background:
+            'linear-gradient(135deg, #090909, #201b12, #090909)',
+        }}
+      >
+        <p
+          style={{
+            color: '#C5A66A',
+            letterSpacing: '5px',
+            fontSize: '13px',
+          }}
+        >
+          WELCOME TO FASHION WORLD NG
+        </p>
+
+        <h1
+          style={{
+            color: '#F5F0E7',
+            fontSize: 'clamp(35px, 6vw, 65px)',
+            margin: '15px 0',
+            letterSpacing: '2px',
+          }}
+        >
           LUXURY. STYLE. ELEGANCE.
         </h1>
 
-        <p>Discover a new standard of fashion.</p>
+        <p
+          style={{
+            color: '#d0c7b7',
+            fontSize: '17px',
+            lineHeight: 1.8,
+            maxWidth: '600px',
+          }}
+        >
+          Discover a world of timeless fashion,
+          premium style and elegance.
+          Find your perfect look with Fashion World NG.
+        </p>
 
-        <button
-  onClick={() => document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' })}
-  style={{
-    backgroundColor: '#C5A66A',
-    color: '#090909',
-    padding: '14px 30px',
-    border: 'none',
-    cursor: 'pointer',
-    fontWeight: 'bold'
-  }}
->
-        
+        <Link
+          to="/products"
+          style={{
+            display: 'inline-block',
+            marginTop: '30px',
+            padding: '16px 42px',
+            backgroundColor: '#C5A66A',
+            color: '#090909',
+            textDecoration: 'none',
+            fontWeight: 'bold',
+            letterSpacing: '2px',
+            borderRadius: '4px',
+          }}
+        >
           SHOP NOW
-        </button>
+        </Link>
       </section>
-    <section
-  id="shop"
-  style={{
-    padding: '60px 20px',
-    minHeight: '500px',
-    backgroundColor: '#F5F0E7',
-    color: '#090909'
-  }}
->
-  <h2>OUR COLLECTION</h2>
- {loading ? (
-  <p>Loading products...</p>
-) : error ? (
-  <p>{error}</p>
-) : products.length === 0 ? (
-  <p>Our collection is coming soon.</p>
-) : (
-  <div style={{
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-    gap: '25px',
-    marginTop: '40px'
-  }}>
-    {products.map((product) => (
-      <div key={product.id} style={{
-        backgroundColor: '#ffffff',
-        color: '#090909',
-        padding: '15px',
-        borderRadius: '8px',
-        textAlign: 'left'
-      }}>
-        {product.image_urls?.[0] && (
-          <img
-            src={product.image_urls[0]}
-            alt={product.name}
-            style={{
-              width: '100%',
-              height: '250px',
-              objectFit: 'cover'
-            }}
-          />
-        )}
 
-        <h3>{product.name}</h3>
-        <p>₦{Number(product.price).toLocaleString()}</p>
-        <p>{product.category}</p>
-        <p>Sizes: {product.sizes?.join(', ')}</p>
-      </div>
-    ))}
-  </div>
-)}
-  <p>Discover our exclusive fashion collection.</p>
-</section>
+      {/* BRAND MESSAGE */}
+      <section
+        style={{
+          textAlign: 'center',
+          padding: '55px 20px',
+          backgroundColor: '#F5F0E7',
+          color: '#090909',
+        }}
+      >
+        <h2 style={{ color: '#9B793F' }}>
+          STYLE THAT SPEAKS
+        </h2>
+
+        <p style={{ maxWidth: '650px', margin: '15px auto', lineHeight: 1.8 }}>
+          Fashion is more than what you wear.
+          It is how you express yourself.
+          Explore our collection and discover your style.
+        </p>
+
+        <Link
+          to="/products"
+          style={{
+            color: '#9B793F',
+            fontWeight: 'bold',
+            textDecoration: 'none',
+          }}
+        >
+          EXPLORE OUR COLLECTION →
+        </Link>
+      </section>
+
+      {/* FOOTER */}
+      <footer
+        style={{
+          padding: '30px 20px',
+          textAlign: 'center',
+          backgroundColor: '#090909',
+          color: '#C5A66A',
+        }}
+      >
+        <h3>FASHION WORLD NG</h3>
+        <p style={{ fontSize: '13px', color: '#F5F0E7' }}>
+          LUXURY • STYLE • ELEGANCE
+        </p>
+        <p style={{ fontSize: '12px', color: '#aaa' }}>
+          © {new Date().getFullYear()} Fashion World NG. All rights reserved.
+        </p>
+      </footer>
     </main>
   )
+}
+
+const navStyle = {
+  color: '#F5F0E7',
+  textDecoration: 'none',
+  fontSize: '14px',
 }
 
 export default HomePage
