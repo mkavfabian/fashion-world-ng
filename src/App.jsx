@@ -11,6 +11,7 @@ import HomePage from './HomePage.jsx'
 import ProductsPage from './ProductsPage.jsx'
 import CartPage from './CartPage.jsx'
 import CheckoutPage from './CheckoutPage.jsx'
+import PaymentCallback from './PaymentCallback.jsx'
 
 function App() {
   return (
@@ -19,6 +20,11 @@ function App() {
       <Route path="/products" element={<ProductsPage />} />
       <Route path="/cart" element={<CartPage />} />
       <Route path="/checkout" element={<CheckoutPage />} />
+
+      <Route
+        path="/payment/callback"
+        element={<PaymentCallback />}
+      />
 
       <Route path="/admin/login" element={<AdminLogin />} />
       <Route path="/admin/accept-invite" element={<AcceptInvite />} />

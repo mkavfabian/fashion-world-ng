@@ -43,7 +43,7 @@ export default async function handler(req, res) {
 
     const supabaseKey = getEnv('SUPABASE_SERVICE_ROLE_KEY')
 
-    // 3. Diagnose missing configuration without exposing secrets
+    // 3. Check required configuration
     const diagnostics = {
       PAY_KEY: Boolean(paystackKey),
       SUPABASE_URL: Boolean(supabaseUrl),
@@ -112,7 +112,7 @@ export default async function handler(req, res) {
     }
 
     // 6. Verify products, prices and sizes
-    let totalKobo = 0
+    let subtotalKobo = 0
 
     const verifiedItems = items.map(item => {
       const product = products.find(
@@ -136,7 +136,7 @@ export default async function handler(req, res) {
         throw new Error('Invalid product price.')
       }
 
-      totalKobo += Math.round(price * 100) * item.quantity
+      subtotalKobo += Math.round(price * 100) * item.quantity
 
       return {
         productId: product.id,
@@ -147,6 +147,11 @@ export default async function handler(req, res) {
       }
     })
 
+    // 7. Add fixed delivery fee of ₦6,000
+    const deliveryFee = 6000
+    const deliveryFeeKobo = deliveryFee * 100
+    const totalKobo = subtotalKobo + deliveryFeeKobo
+
     if (
       !Number.isSafeInteger(totalKobo) ||
       totalKobo <= 0
@@ -156,10 +161,10 @@ export default async function handler(req, res) {
       })
     }
 
-    // 7. Generate unique payment reference
+    // 8. Generate unique payment reference
     const reference = `FWNG-${Date.now()}-${randomUUID()}`
 
-    // 8. Initialize Paystack transaction
+    // 9. Initialize Paystack transaction
     const paystackResponse = await fetch(
       'https://api.paystack.co/transaction/initialize',
       {
@@ -178,13 +183,16 @@ export default async function handler(req, res) {
           metadata: {
             order_type: 'fashion_world_ng',
             customer,
-            items: verifiedItems
+            items: verifiedItems,
+            subtotal: subtotalKobo / 100,
+            delivery_fee: deliveryFee,
+            total: totalKobo / 100
           }
         })
       }
     )
 
-    // 9. Read Paystack response safely
+    // 10. Read Paystack response safely
     const responseText = await paystackResponse.text()
 
     let paymentData
@@ -212,7 +220,7 @@ export default async function handler(req, res) {
       )
     }
 
-    // 10. Return Paystack checkout link
+    // 11. Return Paystack checkout link
     return res.status(200).json({
       success: true,
       authorizationUrl: paymentData.data.authorization_url,
