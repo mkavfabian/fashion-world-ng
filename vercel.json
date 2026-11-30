@@ -1,1 +1,8 @@
-{}
+{
+  "rewrites": [
+    {
+      "source": "/payment/callback",
+      "destination": "/index.html"
+    }
+  ]
+}
