@@ -134,7 +134,9 @@ export default async function handler(req, res) {
     if (existingOrderError) {
       console.error('Existing order lookup error:', existingOrderError)
 
-      throw new Error('Could not check existing order.')
+      throw new Error(
+        `Could not check existing order: ${existingOrderError.message}`
+      )
     }
 
     if (existingOrder) {
@@ -173,7 +175,9 @@ export default async function handler(req, res) {
 
     if (customerLookupError) {
       console.error('Customer lookup error:', customerLookupError)
-      throw new Error('Could not find customer information.')
+      throw new Error(
+        `Could not find customer information: ${customerLookupError.message}`
+      )
     }
 
     // 10. Create customer if one does not exist
@@ -196,7 +200,9 @@ export default async function handler(req, res) {
 
       if (customerInsertError) {
         console.error('Customer creation error:', customerInsertError)
-        throw new Error('Could not save customer information.')
+        throw new Error(
+          `Could not save customer information: ${customerInsertError.message}`
+        )
       }
 
       customerRecord = newCustomer
@@ -229,7 +235,9 @@ export default async function handler(req, res) {
 
     if (orderError) {
       console.error('Order creation error:', orderError)
-      throw new Error('Payment verified, but order could not be saved.')
+      throw new Error(
+        `Payment verified, but order could not be saved: ${orderError.message}`
+      )
     }
 
     // 13. Save purchased products
@@ -252,7 +260,7 @@ export default async function handler(req, res) {
       console.error('Order items creation error:', itemsError)
 
       throw new Error(
-        'Payment was verified and the order was created, but its products could not be saved. Please contact support.'
+        `Payment was verified and the order was created, but its products could not be saved: ${itemsError.message}`
       )
     }
 
